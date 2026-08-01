@@ -1,114 +1,59 @@
 import Image from "next/image";
-import AiChat from "./components/AiChat";
-import AiScanner from "./components/AiScanner";
-import Navbar from "./components/Navbar";
+import Link from "next/link";
+import CtaBanner from "./components/CtaBanner";
 import Reveal from "./components/Reveal";
-import WaitlistForm from "./components/WaitlistForm";
+import SectionHeading from "./components/SectionHeading";
+import {
+  articles,
+  gallery,
+  pharmacy,
+  services,
+  testimonials,
+  trustIndicators,
+} from "./lib/data";
 
-const SERVICES = [
+const QUICK_ACTIONS = [
   {
-    title: "Smart Refills",
-    desc: "AI predicts when you'll run low and queues refills before you notice — zero late-night pharmacy runs.",
-    image:
-      "https://images.unsplash.com/photo-1585435557343-3b348031e799?auto=format&fit=crop&w=800&q=80",
-    tag: "Automation",
+    title: "Request a refill",
+    desc: "Submit online in under a minute",
+    href: "/refill",
+    icon: "↻",
   },
   {
-    title: "Interaction Guard",
-    desc: "Every new med is cross-checked against your profile in seconds. Conflicts get flagged before they leave the shelf.",
-    image:
-      "https://images.unsplash.com/photo-1576091160399-112ba8d25d1d?auto=format&fit=crop&w=800&q=80",
-    tag: "Safety AI",
+    title: "Delivery enquiry",
+    desc: "Check if we deliver to you",
+    href: "/delivery",
+    icon: "📦",
   },
   {
-    title: "Care Consults",
-    desc: "Licensed pharmacists on demand, with Aether AI pre-briefing them so every conversation starts informed.",
-    image:
-      "https://images.unsplash.com/photo-1559839734-2b71ea197ec2?auto=format&fit=crop&w=800&q=80",
-    tag: "Human + AI",
+    title: "Call the pharmacy",
+    desc: pharmacy.phone,
+    href: pharmacy.phoneHref,
+    icon: "☎",
   },
   {
-    title: "Wellness Lab",
-    desc: "Vitamins, OTC, and personal care curated by your goals — not a random aisle of noise.",
-    image:
-      "https://images.unsplash.com/photo-1471864190281-a93a3070b6de?auto=format&fit=crop&w=800&q=80",
-    tag: "Lifestyle",
+    title: "WhatsApp us",
+    desc: "Message the care team",
+    href: pharmacy.whatsappHref,
+    icon: "💬",
   },
 ];
 
-const STEPS = [
-  {
-    n: "01",
-    title: "Tell Aether",
-    body: "Describe a symptom, snap a bottle, or ask a medication question. Natural language — no forms.",
-  },
-  {
-    n: "02",
-    title: "AI reasons",
-    body: "Our models check guidelines, interactions, and your history to surface clear next steps.",
-  },
-  {
-    n: "03",
-    title: "Pharmacist confirms",
-    body: "When it matters, a real clinician reviews, advises, and fulfills — with full context already loaded.",
-  },
-];
+export default function HomePage() {
+  const featuredServices = services.slice(0, 6);
+  const featuredArticles = articles.slice(0, 3);
 
-const STATS = [
-  { value: "2.4M+", label: "Questions answered by Aether AI" },
-  { value: "98s", label: "Avg. time to pharmacist handoff" },
-  { value: "41%", label: "Fewer missed refill windows" },
-  { value: "24/7", label: "Always-on care guidance" },
-];
-
-const STORIES = [
-  {
-    quote:
-      "I asked about mixing my migraine meds with a new antibiotic at 11pm. Aether walked me through it and a pharmacist confirmed in minutes. Felt like having a clinician in my pocket.",
-    name: "Maya R.",
-    role: "Patient · Austin",
-    avatar:
-      "https://images.unsplash.com/photo-1494790108377-be9c29b29330?auto=format&fit=crop&w=200&q=80",
-  },
-  {
-    quote:
-      "The label scanner is wild. My dad's polypharmacy list used to terrify me — now we scan, get a clean summary, and book a consult when anything looks off.",
-    name: "Jordan K.",
-    role: "Caregiver · Seattle",
-    avatar:
-      "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=200&q=80",
-  },
-  {
-    quote:
-      "As a pharmacist, the AI pre-briefs save me 10 minutes per consult. I spend that time actually talking to people — not digging through notes.",
-    name: "Dr. Priya N.",
-    role: "PharmD · Aether Partner",
-    avatar:
-      "https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?auto=format&fit=crop&w=200&q=80",
-  },
-];
-
-const MARQUEE = [
-  "AI Medication Guidance",
-  "Same-Day Delivery",
-  "Licensed Pharmacists",
-  "Interaction Screening",
-  "Smart Refill Engine",
-  "HIPAA-Aware Design",
-  "Label Vision Scan",
-  "24/7 Care Chat",
-];
-
-export default function Home() {
   return (
-    <div id="top" className="mesh-bg relative min-h-screen">
-      <Navbar />
-      <AiChat />
-
-      {/* ═══════════ HERO ═══════════ */}
-      <section className="relative overflow-hidden px-4 pb-20 pt-28 sm:px-6 sm:pt-32 lg:pb-28">
+    <div>
+      {/* Hero */}
+      <section className="relative overflow-hidden px-4 pb-16 pt-28 sm:px-6 sm:pb-20 sm:pt-32">
         <div className="hero-glow -left-20 top-10" />
-        <div className="hero-glow right-0 top-40 opacity-70" style={{ background: "radial-gradient(circle, rgba(201,162,39,0.22) 0%, transparent 70%)" }} />
+        <div
+          className="hero-glow right-0 top-40 opacity-70"
+          style={{
+            background: "radial-gradient(circle, rgba(201,162,39,0.22) 0%, transparent 70%)",
+          }}
+        />
 
         <div className="relative mx-auto grid max-w-6xl items-center gap-12 lg:grid-cols-[1.05fr_0.95fr] lg:gap-10">
           <div className="animate-fade-up">
@@ -117,77 +62,57 @@ export default function Home() {
                 <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-emerald-400 opacity-60" />
                 <span className="relative inline-flex h-2 w-2 rounded-full bg-emerald-500" />
               </span>
-              Aether AI is live in 180+ locations
+              Open today · {pharmacy.hours[0].time}
             </div>
 
             <h1
               className="max-w-xl text-4xl font-semibold leading-[1.08] tracking-tight text-[#0c1a14] sm:text-5xl lg:text-[3.4rem]"
               style={{ fontFamily: "var(--font-display), serif" }}
             >
-              Pharmacy care that{" "}
-              <span className="gradient-text">thinks with you</span>
+              Care you can{" "}
+              <span className="gradient-text">trust</span>
+              , right in your neighbourhood
             </h1>
 
             <p className="mt-5 max-w-lg text-base leading-relaxed text-[#5a6b62] sm:text-lg">
-              Aether blends licensed pharmacists with an always-on AI guide —
-              so you get answers at midnight, safer refills by morning, and care
-              that actually feels personal.
+              {pharmacy.description} Visit us for prescriptions, vaccinations, health checks, and
+              friendly pharmacist advice.
             </p>
 
             <div className="mt-8 flex flex-wrap items-center gap-3">
-              <a href="#ai" className="btn-primary">
-                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden>
-                  <path
-                    d="M12 3c-1.5 3.5-4 5.5-7.5 6.5C8 10.5 10.5 12.5 12 16c1.5-3.5 4-5.5 7.5-6.5C16 8.5 13.5 6.5 12 3Z"
-                    fill="#5eead4"
-                  />
-                </svg>
-                Try Aether AI free
-              </a>
-              <a href="#how" className="btn-ghost">
-                See how it works
+              <Link href="/refill" className="btn-primary">
+                Request a refill
+              </Link>
+              <Link href="/contact" className="btn-ghost">
+                Contact & directions
                 <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
                   <path d="M5 12h14M13 6l6 6-6 6" />
                 </svg>
-              </a>
+              </Link>
             </div>
 
-            <div className="mt-10 flex flex-wrap items-center gap-6">
-              <div className="flex -space-x-3">
-                {[
-                  "https://images.unsplash.com/photo-1494790108377-be9c29b29330?auto=format&fit=crop&w=100&q=80",
-                  "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=100&q=80",
-                  "https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?auto=format&fit=crop&w=100&q=80",
-                  "https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?auto=format&fit=crop&w=100&q=80",
-                ].map((src, i) => (
-                  <Image
-                    key={src}
-                    src={src}
-                    alt=""
-                    width={40}
-                    height={40}
-                    className="h-10 w-10 rounded-full border-2 border-white object-cover"
-                    style={{ zIndex: 4 - i }}
-                  />
-                ))}
+            <div className="mt-10 flex flex-wrap gap-6 text-sm">
+              <div>
+                <p className="font-semibold text-[#0c1a14]">{pharmacy.address.full}</p>
+                <p className="text-[#5a6b62]">Free parking · Wheelchair accessible</p>
               </div>
               <div>
-                <p className="text-sm font-semibold text-[#0c1a14]">Loved by 120k+ members</p>
-                <p className="text-xs text-[#5a6b62]">★★★★★ 4.9 average care rating</p>
+                <a href={pharmacy.phoneHref} className="font-semibold text-teal-800 hover:underline">
+                  {pharmacy.phone}
+                </a>
+                <p className="text-[#5a6b62]">Call or WhatsApp</p>
               </div>
             </div>
           </div>
 
-          {/* Hero visual collage */}
           <div className="relative mx-auto w-full max-w-lg lg:max-w-none">
             <div className="absolute -inset-4 rounded-[2rem] bg-gradient-to-br from-teal-400/20 via-transparent to-amber-300/20 blur-2xl" />
-
             <div className="relative grid grid-cols-12 gap-3 sm:gap-4">
               <div className="col-span-7 row-span-2 overflow-hidden rounded-[1.5rem] shadow-2xl shadow-teal-900/20">
                 <div className="relative aspect-[3/4] sm:aspect-[4/5]">
                   <Image
                     src="https://images.unsplash.com/photo-1576602976047-174e57a47881?auto=format&fit=crop&w=900&q=80"
-                    alt="Modern pharmacy interior with soft lighting"
+                    alt="Modern pharmacy interior with organised shelves"
                     fill
                     priority
                     className="object-cover"
@@ -196,16 +121,18 @@ export default function Home() {
                   <div className="absolute inset-0 bg-gradient-to-t from-[#084c3f]/70 via-transparent to-transparent" />
                   <div className="absolute bottom-4 left-4 right-4">
                     <p className="text-xs font-medium uppercase tracking-wider text-teal-100/80">
-                      Flagship care studio
+                      Austin · TX
                     </p>
-                    <p className="text-lg font-semibold text-white" style={{ fontFamily: "var(--font-display), serif" }}>
-                      Where shelves meet software
+                    <p
+                      className="text-lg font-semibold text-white"
+                      style={{ fontFamily: "var(--font-display), serif" }}
+                    >
+                      {pharmacy.name}
                     </p>
                   </div>
                 </div>
               </div>
-
-              <div className="col-span-5 animate-float overflow-hidden rounded-[1.25rem] shadow-xl">
+              <div className="col-span-5 overflow-hidden rounded-[1.25rem] shadow-xl">
                 <div className="relative aspect-square">
                   <Image
                     src="https://images.unsplash.com/photo-1631549916768-4119b2e5f926?auto=format&fit=crop&w=600&q=80"
@@ -216,143 +143,48 @@ export default function Home() {
                   />
                 </div>
               </div>
-
-              <div className="col-span-5 animate-float-slow rounded-[1.25rem] border border-white/60 bg-white/90 p-3.5 shadow-xl backdrop-blur">
-                <div className="mb-2 flex items-center gap-2">
-                  <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-teal-50">
-                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none">
-                      <path d="M12 3c-1.2 2.8-3.2 4.4-6 5.2 2.8.8 4.8 2.4 6 5.2 1.2-2.8 3.2-4.4 6-5.2-2.8-.8-4.8-2.4-6-5.2Z" fill="#0d6e5a" />
-                    </svg>
-                  </span>
-                  <div>
-                    <p className="text-[10px] font-semibold uppercase tracking-wide text-teal-700/70">Aether AI</p>
-                    <p className="text-xs font-medium text-[#0c1a14]">Just answered</p>
-                  </div>
-                </div>
-                <p className="text-xs leading-relaxed text-[#5a6b62]">
-                  “Your statin and grapefruit juice can interact — I&apos;d avoid citrus today. Want safer breakfast ideas?”
+              <div className="col-span-5 rounded-[1.25rem] border border-white/60 bg-white/90 p-3.5 shadow-xl backdrop-blur">
+                <p className="text-[10px] font-semibold uppercase tracking-wide text-teal-700/70">
+                  Today&apos;s hours
                 </p>
-                <div className="mt-2 flex items-center gap-1.5">
-                  <span className="h-1.5 w-1.5 rounded-full bg-emerald-400" />
-                  <span className="text-[10px] text-emerald-700">Verified against clinical DB</span>
-                </div>
-              </div>
-            </div>
-
-            {/* Floating badge */}
-            <div className="absolute -bottom-3 left-1/2 z-10 flex -translate-x-1/2 items-center gap-2 rounded-full border border-white/70 bg-white px-4 py-2 shadow-lg sm:-left-2 sm:translate-x-0">
-              <span className="flex h-8 w-8 items-center justify-center rounded-full bg-amber-50 text-amber-600">
-                <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
-                  <path d="M12 2l2.4 7.2H22l-6 4.8 2.3 7.2L12 16.8 5.7 21.2 8 14 2 9.2h7.6L12 2z" />
-                </svg>
-              </span>
-              <div>
-                <p className="text-xs font-semibold text-[#0c1a14]">AI + Pharmacist hybrid</p>
-                <p className="text-[10px] text-[#5a6b62]">Not a chatbot bolted on — designed in</p>
+                <p className="mt-1 text-sm font-semibold text-[#0c1a14]">
+                  {pharmacy.hours[0].time}
+                </p>
+                <p className="mt-2 text-xs leading-relaxed text-[#5a6b62]">
+                  Walk-ins welcome · Vaccines available
+                </p>
               </div>
             </div>
           </div>
         </div>
       </section>
 
-      {/* ═══════════ MARQUEE ═══════════ */}
-      <div className="border-y border-teal-900/5 bg-white/50 py-4 backdrop-blur-sm">
-        <div className="overflow-hidden">
-          <div className="marquee-track">
-            {[...MARQUEE, ...MARQUEE].map((item, i) => (
-              <span
-                key={`${item}-${i}`}
-                className="flex items-center gap-2.5 text-sm font-medium tracking-wide text-[#3d4f46]/80"
-              >
-                <span className="h-1.5 w-1.5 rounded-full bg-teal-500/50" />
-                {item}
+      {/* Quick actions */}
+      <section className="px-4 pb-8 sm:px-6">
+        <div className="mx-auto grid max-w-6xl gap-3 sm:grid-cols-2 lg:grid-cols-4">
+          {QUICK_ACTIONS.map((a) => (
+            <Link
+              key={a.title}
+              href={a.href}
+              className="card-lift flex items-center gap-3 rounded-2xl border border-white/70 bg-white/85 p-4 shadow-sm backdrop-blur"
+            >
+              <span className="flex h-11 w-11 items-center justify-center rounded-xl bg-teal-50 text-lg">
+                {a.icon}
               </span>
-            ))}
-          </div>
-        </div>
-      </div>
-
-      {/* ═══════════ AI EXPERIENCE ═══════════ */}
-      <section id="ai" className="relative px-4 py-20 sm:px-6 sm:py-28">
-        <div className="mx-auto max-w-6xl">
-          <Reveal>
-            <div className="mx-auto max-w-2xl text-center">
-              <p className="text-xs font-bold uppercase tracking-[0.2em] text-teal-700">
-                Meet Aether AI
-              </p>
-              <h2
-                className="mt-3 text-3xl font-semibold tracking-tight text-[#0c1a14] sm:text-4xl"
-                style={{ fontFamily: "var(--font-display), serif" }}
-              >
-                Ask anything. Get clarity. Stay safe.
-              </h2>
-              <p className="mt-4 text-base leading-relaxed text-[#5a6b62] sm:text-lg">
-                An interactive care companion that screens interactions, explains
-                labels, and escalates to humans when the stakes rise — try it
-                right here.
-              </p>
-            </div>
-          </Reveal>
-
-          <div className="mt-14 grid items-stretch gap-8 lg:grid-cols-2">
-            <Reveal delay={80}>
-              <div className="h-full">
-                <AiChat embedded initialOpen />
-              </div>
-            </Reveal>
-
-            <Reveal delay={160}>
-              <div className="flex h-full flex-col gap-5">
-                <AiScanner />
-
-                <div className="grid grid-cols-2 gap-3">
-                  {[
-                    {
-                      title: "Vision scan",
-                      body: "Point at any bottle — AI reads strength, SIG, and warnings.",
-                      icon: "◎",
-                    },
-                    {
-                      title: "Risk radar",
-                      body: "Live interaction graph across your full medication list.",
-                      icon: "◈",
-                    },
-                    {
-                      title: "Plain English",
-                      body: "No jargon walls. Explanations your family can follow.",
-                      icon: "◇",
-                    },
-                    {
-                      title: "Human backup",
-                      body: "One tap to a PharmD with full AI context attached.",
-                      icon: "✦",
-                    },
-                  ].map((f) => (
-                    <div
-                      key={f.title}
-                      className="card-lift rounded-2xl border border-white/70 bg-white/80 p-4 shadow-sm backdrop-blur"
-                    >
-                      <span className="text-lg text-teal-700">{f.icon}</span>
-                      <p className="mt-2 text-sm font-semibold text-[#0c1a14]">{f.title}</p>
-                      <p className="mt-1 text-xs leading-relaxed text-[#5a6b62]">{f.body}</p>
-                    </div>
-                  ))}
-                </div>
-              </div>
-            </Reveal>
-          </div>
+              <span>
+                <span className="block text-sm font-semibold text-[#0c1a14]">{a.title}</span>
+                <span className="block text-xs text-[#5a6b62]">{a.desc}</span>
+              </span>
+            </Link>
+          ))}
         </div>
       </section>
 
-      {/* ═══════════ STATS BAND ═══════════ */}
-      <section className="relative overflow-hidden px-4 py-16 sm:px-6">
+      {/* Trust band */}
+      <section className="px-4 py-12 sm:px-6">
         <div className="mx-auto max-w-6xl overflow-hidden rounded-[2rem] bg-gradient-to-br from-[#084c3f] via-[#0d6e5a] to-[#0f766e] px-6 py-12 text-white shadow-2xl shadow-teal-900/25 sm:px-12">
-          <div className="pointer-events-none absolute inset-0 opacity-30">
-            <div className="absolute -left-10 top-0 h-64 w-64 rounded-full bg-teal-300 blur-3xl" />
-            <div className="absolute bottom-0 right-0 h-72 w-72 rounded-full bg-amber-300/40 blur-3xl" />
-          </div>
-          <div className="relative grid gap-8 sm:grid-cols-2 lg:grid-cols-4">
-            {STATS.map((s) => (
+          <div className="grid gap-8 sm:grid-cols-2 lg:grid-cols-4">
+            {trustIndicators.map((s) => (
               <div key={s.label} className="text-center sm:text-left">
                 <p
                   className="text-3xl font-semibold tracking-tight sm:text-4xl"
@@ -367,143 +199,91 @@ export default function Home() {
         </div>
       </section>
 
-      {/* ═══════════ SERVICES ═══════════ */}
-      <section id="services" className="px-4 py-20 sm:px-6 sm:py-28">
+      {/* Featured services */}
+      <section className="px-4 py-16 sm:px-6 sm:py-20">
         <div className="mx-auto max-w-6xl">
           <Reveal>
             <div className="flex flex-col justify-between gap-6 md:flex-row md:items-end">
-              <div className="max-w-xl">
-                <p className="text-xs font-bold uppercase tracking-[0.2em] text-teal-700">
-                  Care, reimagined
-                </p>
-                <h2
-                  className="mt-3 text-3xl font-semibold tracking-tight text-[#0c1a14] sm:text-4xl"
-                  style={{ fontFamily: "var(--font-display), serif" }}
-                >
-                  Everything a great pharmacy should be — plus a brain
-                </h2>
-              </div>
-              <p className="max-w-sm text-sm leading-relaxed text-[#5a6b62]">
-                From first fill to lifelong wellness, Aether wraps human expertise
-                in intelligent systems that never clock out.
-              </p>
+              <SectionHeading
+                eyebrow="Our services"
+                title="Everything you need from a modern community pharmacy"
+              />
+              <Link href="/services" className="text-sm font-semibold text-teal-800 hover:underline">
+                View all services →
+              </Link>
             </div>
           </Reveal>
-
-          <div className="mt-12 grid gap-5 sm:grid-cols-2">
-            {SERVICES.map((s, i) => (
-              <Reveal key={s.title} delay={i * 70}>
-                <article className="card-lift group relative overflow-hidden rounded-3xl border border-white/60 bg-white shadow-[0_16px_50px_rgba(8,40,32,0.08)]">
-                  <div className="relative h-52 overflow-hidden sm:h-56">
+          <div className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+            {featuredServices.map((s, i) => (
+              <Reveal key={s.slug} delay={i * 60}>
+                <Link
+                  href={`/services/${s.slug}`}
+                  className="card-lift group flex h-full flex-col overflow-hidden rounded-3xl border border-white/60 bg-white shadow-[0_16px_50px_rgba(8,40,32,0.08)]"
+                >
+                  <div className="relative h-44 overflow-hidden">
                     <Image
                       src={s.image}
                       alt={s.title}
                       fill
                       className="object-cover transition duration-700 group-hover:scale-105"
-                      sizes="(max-width: 768px) 100vw, 50vw"
+                      sizes="(max-width: 768px) 100vw, 33vw"
                     />
-                    <div className="absolute inset-0 bg-gradient-to-t from-black/50 via-black/10 to-transparent" />
-                    <span className="absolute left-4 top-4 rounded-full bg-white/90 px-3 py-1 text-[11px] font-semibold text-[#084c3f] backdrop-blur">
-                      {s.tag}
-                    </span>
+                    <div className="absolute inset-0 bg-gradient-to-t from-black/40 via-transparent to-transparent" />
                   </div>
-                  <div className="p-6">
+                  <div className="flex flex-1 flex-col p-5">
                     <h3
-                      className="text-xl font-semibold text-[#0c1a14]"
+                      className="text-lg font-semibold text-[#0c1a14]"
                       style={{ fontFamily: "var(--font-display), serif" }}
                     >
                       {s.title}
                     </h3>
-                    <p className="mt-2 text-sm leading-relaxed text-[#5a6b62]">{s.desc}</p>
-                    <a
-                      href="#cta"
-                      className="mt-4 inline-flex items-center gap-1.5 text-sm font-semibold text-teal-800 transition group-hover:gap-2.5"
-                    >
-                      Explore
+                    <p className="mt-2 flex-1 text-sm leading-relaxed text-[#5a6b62]">{s.short}</p>
+                    <span className="mt-4 inline-flex items-center gap-1.5 text-sm font-semibold text-teal-800">
+                      Learn more
                       <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2">
                         <path d="M5 12h14M13 6l6 6-6 6" />
                       </svg>
-                    </a>
+                    </span>
                   </div>
-                </article>
+                </Link>
               </Reveal>
             ))}
           </div>
         </div>
       </section>
 
-      {/* ═══════════ HOW IT WORKS ═══════════ */}
-      <section id="how" className="relative px-4 py-20 sm:px-6 sm:py-24">
+      {/* Why choose us */}
+      <section className="px-4 py-12 sm:px-6 sm:py-16">
         <div className="mx-auto max-w-6xl">
           <Reveal>
-            <div className="mx-auto max-w-2xl text-center">
-              <p className="text-xs font-bold uppercase tracking-[0.2em] text-teal-700">
-                How it works
-              </p>
-              <h2
-                className="mt-3 text-3xl font-semibold tracking-tight text-[#0c1a14] sm:text-4xl"
-                style={{ fontFamily: "var(--font-display), serif" }}
-              >
-                Three beats from question to care
-              </h2>
-            </div>
-          </Reveal>
-
-          <div className="relative mt-14 grid gap-6 md:grid-cols-3">
-            <div className="pointer-events-none absolute left-[16%] right-[16%] top-12 hidden h-px bg-gradient-to-r from-transparent via-teal-600/25 to-transparent md:block" />
-            {STEPS.map((step, i) => (
-              <Reveal key={step.n} delay={i * 100}>
-                <div className="relative rounded-3xl border border-white/70 bg-white/80 p-6 text-center shadow-sm backdrop-blur">
-                  <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-2xl bg-gradient-to-br from-[#0d6e5a] to-[#084c3f] text-sm font-bold text-teal-100 shadow-lg shadow-teal-900/25">
-                    {step.n}
-                  </div>
-                  <h3
-                    className="mt-5 text-xl font-semibold text-[#0c1a14]"
-                    style={{ fontFamily: "var(--font-display), serif" }}
-                  >
-                    {step.title}
-                  </h3>
-                  <p className="mt-2 text-sm leading-relaxed text-[#5a6b62]">{step.body}</p>
-                </div>
-              </Reveal>
-            ))}
-          </div>
-
-          {/* Split feature */}
-          <Reveal delay={120}>
-            <div className="mt-16 grid overflow-hidden rounded-[2rem] border border-white/60 bg-white shadow-[0_24px_70px_rgba(8,40,32,0.1)] lg:grid-cols-2">
-              <div className="relative min-h-[280px] lg:min-h-[420px]">
+            <div className="grid overflow-hidden rounded-[2rem] border border-white/60 bg-white shadow-[0_24px_70px_rgba(8,40,32,0.1)] lg:grid-cols-2">
+              <div className="relative min-h-[260px] lg:min-h-[400px]">
                 <Image
                   src="https://images.unsplash.com/photo-1576091160550-2173dba999ef?auto=format&fit=crop&w=1000&q=80"
-                  alt="Healthcare professional using digital tablet"
+                  alt="Pharmacist consulting with a patient"
                   fill
                   className="object-cover"
                   sizes="(max-width: 1024px) 100vw, 50vw"
                 />
-                <div className="absolute inset-0 bg-gradient-to-r from-transparent to-white/10" />
               </div>
               <div className="flex flex-col justify-center p-8 sm:p-12">
-                <span className="inline-flex w-fit items-center gap-2 rounded-full bg-teal-50 px-3 py-1 text-[11px] font-semibold uppercase tracking-wider text-teal-800">
-                  <span className="h-1.5 w-1.5 rounded-full bg-teal-500" />
-                  Built for trust
-                </span>
-                <h3
-                  className="mt-4 text-2xl font-semibold tracking-tight text-[#0c1a14] sm:text-3xl"
+                <p className="text-xs font-bold uppercase tracking-[0.2em] text-teal-700">
+                  Why Aether
+                </p>
+                <h2
+                  className="mt-3 text-2xl font-semibold tracking-tight text-[#0c1a14] sm:text-3xl"
                   style={{ fontFamily: "var(--font-display), serif" }}
                 >
-                  AI that knows when to shut up and call a human
-                </h3>
-                <p className="mt-4 text-sm leading-relaxed text-[#5a6b62] sm:text-base">
-                  Aether is trained to escalate — red-flag symptoms, complex
-                  regimens, pediatric dosing, pregnancy questions. The illusion
-                  isn&apos;t magic; it&apos;s a carefully designed handoff so you
-                  never feel alone with a machine.
-                </p>
+                  A pharmacy that still knows your name
+                </h2>
                 <ul className="mt-6 space-y-3">
                   {[
-                    "Clinical knowledge continuously reviewed by PharmDs",
-                    "Clear disclaimers — never masquerading as a diagnosis",
-                    "Encrypted conversations with privacy-first defaults",
+                    "Licensed pharmacists on every shift",
+                    "Most major insurance plans accepted",
+                    "Private counselling space",
+                    "Local delivery across greater Austin",
+                    "Vaccinations and health screenings on site",
+                    pharmacy.certifications[1],
                   ].map((item) => (
                     <li key={item} className="flex items-start gap-2.5 text-sm text-[#0c1a14]">
                       <span className="mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-teal-100 text-teal-800">
@@ -515,35 +295,96 @@ export default function Home() {
                     </li>
                   ))}
                 </ul>
+                <Link href="/about" className="btn-primary mt-8 w-fit !py-2.5 text-sm">
+                  Our story & team
+                </Link>
               </div>
             </div>
           </Reveal>
         </div>
       </section>
 
-      {/* ═══════════ STORIES ═══════════ */}
-      <section id="stories" className="px-4 py-20 sm:px-6 sm:py-24">
+      {/* Hours + contact strip */}
+      <section className="px-4 py-12 sm:px-6">
+        <div className="mx-auto grid max-w-6xl gap-5 md:grid-cols-2">
+          <div className="rounded-3xl border border-white/70 bg-white/90 p-6 shadow-sm sm:p-8">
+            <h2
+              className="text-xl font-semibold text-[#0c1a14]"
+              style={{ fontFamily: "var(--font-display), serif" }}
+            >
+              Opening hours
+            </h2>
+            <ul className="mt-4 space-y-3">
+              {pharmacy.hours.map((h) => (
+                <li
+                  key={h.day}
+                  className="flex items-center justify-between border-b border-teal-900/5 pb-3 text-sm last:border-0"
+                >
+                  <span className="text-[#5a6b62]">{h.day}</span>
+                  <span className="font-semibold text-[#0c1a14]">{h.time}</span>
+                </li>
+              ))}
+            </ul>
+          </div>
+          <div className="rounded-3xl border border-white/70 bg-white/90 p-6 shadow-sm sm:p-8">
+            <h2
+              className="text-xl font-semibold text-[#0c1a14]"
+              style={{ fontFamily: "var(--font-display), serif" }}
+            >
+              Contact
+            </h2>
+            <ul className="mt-4 space-y-3 text-sm text-[#5a6b62]">
+              <li>
+                <span className="block text-xs font-bold uppercase tracking-wider text-teal-700">
+                  Address
+                </span>
+                {pharmacy.address.full}
+              </li>
+              <li>
+                <span className="block text-xs font-bold uppercase tracking-wider text-teal-700">
+                  Phone
+                </span>
+                <a href={pharmacy.phoneHref} className="font-semibold text-[#0c1a14] hover:text-teal-800">
+                  {pharmacy.phone}
+                </a>
+              </li>
+              <li>
+                <span className="block text-xs font-bold uppercase tracking-wider text-teal-700">
+                  Email
+                </span>
+                <a href={`mailto:${pharmacy.email}`} className="font-semibold text-[#0c1a14] hover:text-teal-800">
+                  {pharmacy.email}
+                </a>
+              </li>
+            </ul>
+            <div className="mt-5 flex flex-wrap gap-2">
+              <a href={pharmacy.mapsDirections} target="_blank" rel="noopener noreferrer" className="btn-ghost !py-2 text-sm">
+                Get directions
+              </a>
+              <a href={pharmacy.whatsappHref} target="_blank" rel="noopener noreferrer" className="btn-primary !py-2 text-sm">
+                WhatsApp
+              </a>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Testimonials */}
+      <section className="px-4 py-16 sm:px-6 sm:py-20">
         <div className="mx-auto max-w-6xl">
           <Reveal>
-            <div className="mx-auto max-w-2xl text-center">
-              <p className="text-xs font-bold uppercase tracking-[0.2em] text-teal-700">
-                Real voices
-              </p>
-              <h2
-                className="mt-3 text-3xl font-semibold tracking-tight text-[#0c1a14] sm:text-4xl"
-                style={{ fontFamily: "var(--font-display), serif" }}
-              >
-                Care people talk about
-              </h2>
-            </div>
+            <SectionHeading
+              eyebrow="Patient stories"
+              title="Trusted by neighbours across Austin"
+              align="center"
+            />
           </Reveal>
-
-          <div className="mt-12 grid gap-5 md:grid-cols-3">
-            {STORIES.map((t, i) => (
-              <Reveal key={t.name} delay={i * 80}>
+          <div className="mt-12 grid gap-5 md:grid-cols-2 lg:grid-cols-4">
+            {testimonials.map((t, i) => (
+              <Reveal key={t.name} delay={i * 70}>
                 <figure className="card-lift flex h-full flex-col rounded-3xl border border-white/70 bg-white/85 p-6 shadow-sm backdrop-blur">
-                  <div className="mb-4 flex gap-0.5 text-amber-400">
-                    {Array.from({ length: 5 }).map((_, si) => (
+                  <div className="mb-3 flex gap-0.5 text-amber-400" aria-label={`${t.rating} out of 5 stars`}>
+                    {Array.from({ length: t.rating }).map((_, si) => (
                       <svg key={si} width="14" height="14" viewBox="0 0 24 24" fill="currentColor">
                         <path d="M12 2l2.4 7.2H22l-6 4.8 2.3 7.2L12 16.8 5.7 21.2 8 14 2 9.2h7.6L12 2z" />
                       </svg>
@@ -552,13 +393,13 @@ export default function Home() {
                   <blockquote className="flex-1 text-sm leading-relaxed text-[#3d4f46]">
                     “{t.quote}”
                   </blockquote>
-                  <figcaption className="mt-6 flex items-center gap-3 border-t border-teal-900/5 pt-5">
+                  <figcaption className="mt-5 flex items-center gap-3 border-t border-teal-900/5 pt-4">
                     <Image
                       src={t.avatar}
-                      alt={t.name}
-                      width={44}
-                      height={44}
-                      className="h-11 w-11 rounded-full object-cover"
+                      alt=""
+                      width={40}
+                      height={40}
+                      className="h-10 w-10 rounded-full object-cover"
                     />
                     <div>
                       <p className="text-sm font-semibold text-[#0c1a14]">{t.name}</p>
@@ -572,130 +413,78 @@ export default function Home() {
         </div>
       </section>
 
-      {/* ═══════════ FINAL CTA ═══════════ */}
-      <section id="cta" className="px-4 pb-20 sm:px-6 sm:pb-28">
-        <Reveal>
-          <div className="relative mx-auto max-w-6xl overflow-hidden rounded-[2rem] border border-white/40">
-            <div className="absolute inset-0">
-              <Image
-                src="https://images.unsplash.com/photo-1519494026892-80bbd2d6fd0d?auto=format&fit=crop&w=1600&q=80"
-                alt="Calm modern wellness space"
-                fill
-                className="object-cover"
-                sizes="100vw"
+      {/* Health tips */}
+      <section className="px-4 py-12 sm:px-6 sm:py-16">
+        <div className="mx-auto max-w-6xl">
+          <Reveal>
+            <div className="flex flex-col justify-between gap-4 md:flex-row md:items-end">
+              <SectionHeading
+                eyebrow="Health library"
+                title="Practical advice from our pharmacists"
               />
-              <div className="absolute inset-0 bg-gradient-to-r from-[#041510]/92 via-[#084c3f]/85 to-[#0d6e5a]/75" />
+              <Link href="/health" className="text-sm font-semibold text-teal-800 hover:underline">
+                All articles →
+              </Link>
             </div>
-
-            <div className="relative grid gap-10 px-8 py-14 sm:px-12 lg:grid-cols-[1.2fr_0.8fr] lg:items-center lg:py-16">
-              <div>
-                <p className="text-xs font-bold uppercase tracking-[0.2em] text-teal-200/90">
-                  Start today
-                </p>
-                <h2
-                  className="mt-3 max-w-lg text-3xl font-semibold tracking-tight text-white sm:text-4xl"
-                  style={{ fontFamily: "var(--font-display), serif" }}
+          </Reveal>
+          <div className="mt-10 grid gap-5 md:grid-cols-3">
+            {featuredArticles.map((a, i) => (
+              <Reveal key={a.slug} delay={i * 70}>
+                <Link
+                  href={`/health/${a.slug}`}
+                  className="card-lift group block overflow-hidden rounded-3xl border border-white/60 bg-white shadow-sm"
                 >
-                  Your next refill should feel this good
-                </h2>
-                <p className="mt-4 max-w-md text-sm leading-relaxed text-teal-50/80 sm:text-base">
-                  Create a free Aether profile, chat with AI in seconds, and meet
-                  a pharmacist who already knows your story.
-                </p>
-                <div className="mt-8 flex flex-wrap gap-3">
-                  <a
-                    href="#ai"
-                    className="inline-flex items-center gap-2 rounded-full bg-white px-6 py-3 text-sm font-semibold text-[#084c3f] shadow-lg transition hover:scale-[1.02] hover:shadow-xl"
-                  >
-                    Open Aether AI
-                  </a>
-                  <a
-                    href="#top"
-                    className="inline-flex items-center gap-2 rounded-full border border-white/30 bg-white/10 px-6 py-3 text-sm font-semibold text-white backdrop-blur transition hover:bg-white/20"
-                  >
-                    Find a location
-                  </a>
-                </div>
-              </div>
-
-              <div className="rounded-3xl border border-white/15 bg-white/10 p-6 backdrop-blur-xl">
-                <p className="text-sm font-semibold text-white">Join the waitlist for home delivery</p>
-                <p className="mt-1 text-xs text-teal-100/70">We&apos;ll notify you when Aether ships to your zip.</p>
-                <WaitlistForm />
-                <p className="mt-3 font-mono text-[10px] text-teal-100/50">
-                  No spam · Unsubscribe anytime · HIPAA-aware marketing
-                </p>
-              </div>
-            </div>
+                  <div className="relative h-44 overflow-hidden">
+                    <Image
+                      src={a.image}
+                      alt=""
+                      fill
+                      className="object-cover transition duration-700 group-hover:scale-105"
+                      sizes="(max-width: 768px) 100vw, 33vw"
+                    />
+                  </div>
+                  <div className="p-5">
+                    <p className="text-[10px] font-bold uppercase tracking-wider text-teal-700">
+                      {a.category} · {a.readTime}
+                    </p>
+                    <h3
+                      className="mt-2 text-lg font-semibold text-[#0c1a14]"
+                      style={{ fontFamily: "var(--font-display), serif" }}
+                    >
+                      {a.title}
+                    </h3>
+                    <p className="mt-2 text-sm leading-relaxed text-[#5a6b62]">{a.excerpt}</p>
+                  </div>
+                </Link>
+              </Reveal>
+            ))}
           </div>
-        </Reveal>
+        </div>
       </section>
 
-      {/* ═══════════ FOOTER ═══════════ */}
-      <footer className="border-t border-teal-900/5 bg-white/60 px-4 py-12 backdrop-blur sm:px-6">
-        <div className="mx-auto flex max-w-6xl flex-col gap-10 md:flex-row md:justify-between">
-          <div className="max-w-xs">
-            <div className="flex items-center gap-2.5">
-              <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-gradient-to-br from-[#0d6e5a] to-[#084c3f]">
-                <svg width="18" height="18" viewBox="0 0 24 24" fill="none">
-                  <path
-                    d="M12 3c-1.5 3.5-4 5.5-7.5 6.5C8 10.5 10.5 12.5 12 16c1.5-3.5 4-5.5 7.5-6.5C16 8.5 13.5 6.5 12 3Z"
-                    fill="#5eead4"
-                  />
-                </svg>
-              </span>
-              <span
-                className="text-lg font-semibold text-[#0c1a14]"
-                style={{ fontFamily: "var(--font-display), serif" }}
+      {/* Gallery preview */}
+      <section className="px-4 py-12 sm:px-6">
+        <div className="mx-auto max-w-6xl">
+          <Reveal>
+            <SectionHeading eyebrow="Inside the pharmacy" title="A calm space for careful care" />
+          </Reveal>
+          <div className="mt-8 grid grid-cols-2 gap-3 md:grid-cols-3 md:gap-4">
+            {gallery.slice(0, 6).map((g, i) => (
+              <div
+                key={g.src}
+                className={`relative overflow-hidden rounded-2xl ${i === 0 ? "col-span-2 row-span-2 min-h-[220px] md:min-h-[320px]" : "min-h-[140px] md:min-h-[160px]"}`}
               >
-                Aether Pharmacy
-              </span>
-            </div>
-            <p className="mt-3 text-sm leading-relaxed text-[#5a6b62]">
-              Intelligence meets care. A modern pharmacy experience powered by AI
-              and grounded by licensed clinicians.
-            </p>
-          </div>
-
-          <div className="grid grid-cols-2 gap-8 sm:grid-cols-3">
-            <div>
-              <p className="text-xs font-bold uppercase tracking-wider text-[#0c1a14]">Product</p>
-              <ul className="mt-3 space-y-2 text-sm text-[#5a6b62]">
-                <li><a href="#ai" className="hover:text-teal-800">Aether AI</a></li>
-                <li><a href="#services" className="hover:text-teal-800">Services</a></li>
-                <li><a href="#how" className="hover:text-teal-800">How it works</a></li>
-              </ul>
-            </div>
-            <div>
-              <p className="text-xs font-bold uppercase tracking-wider text-[#0c1a14]">Care</p>
-              <ul className="mt-3 space-y-2 text-sm text-[#5a6b62]">
-                <li><a href="#cta" className="hover:text-teal-800">Book consult</a></li>
-                <li><a href="#stories" className="hover:text-teal-800">Stories</a></li>
-                <li><a href="#top" className="hover:text-teal-800">Locations</a></li>
-              </ul>
-            </div>
-            <div>
-              <p className="text-xs font-bold uppercase tracking-wider text-[#0c1a14]">Legal</p>
-              <ul className="mt-3 space-y-2 text-sm text-[#5a6b62]">
-                <li>Privacy</li>
-                <li>Terms</li>
-                <li>AI disclaimer</li>
-              </ul>
-            </div>
+                <Image src={g.src} alt={g.alt} fill className="object-cover" sizes="(max-width: 768px) 50vw, 33vw" />
+                <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/50 to-transparent p-3">
+                  <p className="text-xs font-medium text-white">{g.caption}</p>
+                </div>
+              </div>
+            ))}
           </div>
         </div>
+      </section>
 
-        <div className="mx-auto mt-10 max-w-6xl border-t border-teal-900/5 pt-6">
-          <p className="text-xs leading-relaxed text-[#5a6b62]/80">
-            <strong className="font-semibold text-[#3d4f46]">Important:</strong> Aether AI provides general
-            information and is not a substitute for professional medical advice, diagnosis, or treatment.
-            Always consult a licensed pharmacist or physician for decisions about your health.
-          </p>
-          <p className="mt-3 text-xs text-[#5a6b62]/60">
-            © {new Date().getFullYear()} Aether Pharmacy. Demo landing page — stock imagery via Unsplash.
-          </p>
-        </div>
-      </footer>
+      <CtaBanner />
     </div>
   );
 }
