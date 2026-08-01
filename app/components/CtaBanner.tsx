@@ -21,7 +21,7 @@ export default function CtaBanner({
       <div className="relative mx-auto max-w-6xl overflow-hidden rounded-[2rem] border border-white/40">
         <div className="absolute inset-0">
           <Image
-            src="https://images.unsplash.com/photo-1519494026892-80bbd2d6fd0d?auto=format&fit=crop&w=1600&q=80"
+            src="/images/services/home-care-support.webp"
             alt="Calm modern wellness space"
             fill
             className="object-cover"

@@ -25,7 +25,7 @@ export default function DeliveryPage() {
           <div>
             <div className="relative mb-8 aspect-[16/10] overflow-hidden rounded-[2rem] shadow-xl">
               <Image
-                src="https://images.unsplash.com/photo-1566576912321-d58ddd7a6088?auto=format&fit=crop&w=1000&q=80"
+                src="/images/services/delivery-services.webp"
                 alt="Delivery vehicle ready for pharmacy orders"
                 fill
                 className="object-cover"

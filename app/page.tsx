@@ -111,7 +111,7 @@ export default function HomePage() {
               <div className="col-span-7 row-span-2 overflow-hidden rounded-[1.5rem] shadow-2xl shadow-teal-900/20">
                 <div className="relative aspect-[3/4] sm:aspect-[4/5]">
                   <Image
-                    src="https://images.unsplash.com/photo-1576602976047-174e57a47881?auto=format&fit=crop&w=900&q=80"
+                    src="/images/gallery/welcoming_retail_floor.webp"
                     alt="Modern pharmacy interior with organised shelves"
                     fill
                     priority
@@ -135,7 +135,7 @@ export default function HomePage() {
               <div className="col-span-5 overflow-hidden rounded-[1.25rem] shadow-xl">
                 <div className="relative aspect-square">
                   <Image
-                    src="https://images.unsplash.com/photo-1631549916768-4119b2e5f926?auto=format&fit=crop&w=600&q=80"
+                    src="/images/services/medication-counselling.webp"
                     alt="Pharmacist preparing medication"
                     fill
                     className="object-cover"
@@ -259,7 +259,7 @@ export default function HomePage() {
             <div className="grid overflow-hidden rounded-[2rem] border border-white/60 bg-white shadow-[0_24px_70px_rgba(8,40,32,0.1)] lg:grid-cols-2">
               <div className="relative min-h-[260px] lg:min-h-[400px]">
                 <Image
-                  src="https://images.unsplash.com/photo-1576091160550-2173dba999ef?auto=format&fit=crop&w=1000&q=80"
+                  src="/images/gallery/modern_care_tools.webp"
                   alt="Pharmacist consulting with a patient"
                   fill
                   className="object-cover"

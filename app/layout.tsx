@@ -48,7 +48,7 @@ export const metadata: Metadata = {
     description: pharmacy.description,
     images: [
       {
-        url: "https://images.unsplash.com/photo-1576602976047-174e57a47881?auto=format&fit=crop&w=1200&q=80",
+        url: "/images/gallery/welcoming_retail_floor.webp",
         width: 1200,
         height: 630,
         alt: `${pharmacy.name} interior`,

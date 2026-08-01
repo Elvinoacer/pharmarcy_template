@@ -26,7 +26,7 @@ export default function AboutPage() {
           <Reveal>
             <div className="relative aspect-[4/3] overflow-hidden rounded-[2rem] shadow-xl">
               <Image
-                src="https://images.unsplash.com/photo-1576602976047-174e57a47881?auto=format&fit=crop&w=1000&q=80"
+                src="/images/gallery/welcoming_retail_floor.webp"
                 alt="Aether Pharmacy interior"
                 fill
                 className="object-cover"

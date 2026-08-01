@@ -54,7 +54,7 @@ export const team = [
     role: "Lead Pharmacist & Owner",
     bio: "Priya founded Aether with a simple belief: every patient deserves clear answers and careful attention. She specialises in chronic disease management and medication therapy review.",
     qualifications: "PharmD, University of Texas · 18 years experience",
-    photo: "https://images.unsplash.com/photo-1559839734-2b71ea197ec2?auto=format&fit=crop&w=600&q=80",
+    photo: "/images/team/marcus-chen.webp",
   },
   {
     id: "marcus-chen",
@@ -62,7 +62,7 @@ export const team = [
     role: "Clinical Pharmacist",
     bio: "Marcus leads our vaccination and health screening programmes. Patients know him for patient explanations and a calm presence at the counter.",
     qualifications: "RPh · Immunization & MTM certified",
-    photo: "https://images.unsplash.com/photo-1612349317150-e413f6a5b16d?auto=format&fit=crop&w=600&q=80",
+    photo: "/images/team/priya-nair.webp",
   },
   {
     id: "sofia-alvarez",
@@ -70,7 +70,7 @@ export const team = [
     role: "Senior Pharmacy Technician",
     bio: "Sofia keeps refills flowing smoothly and is the friendly first face many customers meet. She coordinates delivery logistics and insurance queries.",
     qualifications: "Certified Pharmacy Technician · 9 years experience",
-    photo: "https://images.unsplash.com/photo-1594824476967-48c8b964273f?auto=format&fit=crop&w=600&q=80",
+    photo: "/images/team/sofia-alvarez.webp",
   },
   {
     id: "james-okonkwo",
@@ -78,7 +78,7 @@ export const team = [
     role: "Patient Care Coordinator",
     bio: "James helps patients navigate insurance, schedule consultations, and set up convenient pickup or delivery options.",
     qualifications: "Healthcare administration · Bilingual EN/ES",
-    photo: "https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?auto=format&fit=crop&w=600&q=80",
+    photo: "/images/team/david-kim.webp",
   },
 ];
 
@@ -97,7 +97,7 @@ export const services = [
     ],
     eligibility: "Valid prescription from a licensed prescriber.",
     duration: "Most prescriptions ready within 30–45 minutes.",
-    image: "https://images.unsplash.com/photo-1585435557343-3b348031e799?auto=format&fit=crop&w=1000&q=80",
+    image: "/images/services/prescription-dispensing.webp",
     icon: "pill",
   },
   {
@@ -114,7 +114,7 @@ export const services = [
     ],
     eligibility: "Existing prescription on file with remaining refills, or new transfer.",
     duration: "Typically ready same day when requested before 3 PM.",
-    image: "https://images.unsplash.com/photo-1576602976047-174e57a47881?auto=format&fit=crop&w=1000&q=80",
+    image: "/images/gallery/welcoming_retail_floor.webp",
     icon: "refresh",
   },
   {
@@ -131,7 +131,7 @@ export const services = [
     ],
     eligibility: "Open to all patients; appointments preferred for longer reviews.",
     duration: "15–30 minutes depending on complexity.",
-    image: "https://images.unsplash.com/photo-1631549916768-4119b2e5f926?auto=format&fit=crop&w=1000&q=80",
+    image: "/images/services/medication-counselling.webp",
     icon: "chat",
   },
   {
@@ -148,7 +148,7 @@ export const services = [
     ],
     eligibility: "Adults and teens; no appointment required.",
     duration: "About 5–10 minutes.",
-    image: "https://images.unsplash.com/photo-1576091160399-112ba8d25d1d?auto=format&fit=crop&w=1000&q=80",
+    image: "/images/articles/understanding-blood-pressure.webp",
     icon: "heart",
   },
   {
@@ -165,7 +165,7 @@ export const services = [
     ],
     eligibility: "Patients with diabetes or prediabetes.",
     duration: "Counselling sessions 20–40 minutes by appointment.",
-    image: "https://images.unsplash.com/photo-1579684385127-1ef15d508118?auto=format&fit=crop&w=1000&q=80",
+    image: "/images/articles/diabetes-everyday-tips.webp",
     icon: "activity",
   },
   {
@@ -182,7 +182,7 @@ export const services = [
     ],
     eligibility: "Age and medical criteria vary by vaccine; pharmacist will screen.",
     duration: "10–20 minutes including observation.",
-    image: "https://images.unsplash.com/photo-1584515933487-779824d29309?auto=format&fit=crop&w=1000&q=80",
+    image: "/images/articles/nutrition-basics-for-heart-health.webp",
     icon: "shield",
   },
   {
@@ -199,7 +199,7 @@ export const services = [
     ],
     eligibility: "Adults; some screenings may have a modest fee.",
     duration: "15–25 minutes.",
-    image: "https://images.unsplash.com/photo-1576091160550-2173dba999ef?auto=format&fit=crop&w=1000&q=80",
+    image: "/images/gallery/modern_care_tools.webp",
     icon: "clipboard",
   },
   {
@@ -216,7 +216,7 @@ export const services = [
     ],
     eligibility: "Addresses within our delivery zones (see Delivery page).",
     duration: "Usually within 2–6 hours of ready status on delivery days.",
-    image: "https://images.unsplash.com/photo-1566576912321-d58ddd7a6088?auto=format&fit=crop&w=1000&q=80",
+    image: "/images/services/delivery-services.webp",
     icon: "truck",
   },
   {
@@ -233,7 +233,7 @@ export const services = [
     ],
     eligibility: "Patients managing multiple medications or with caregiver support.",
     duration: "Setup consultation 30–45 minutes.",
-    image: "https://images.unsplash.com/photo-1519494026892-80bbd2d6fd0d?auto=format&fit=crop&w=1000&q=80",
+    image: "/images/services/home-care-support.webp",
     icon: "home",
   },
 ];
@@ -244,7 +244,7 @@ export const categories = [
     title: "Pain Relief",
     description:
       "Over-the-counter options for headaches, muscle aches, joint pain, and everyday discomfort — with pharmacist guidance on safe use.",
-    image: "https://images.unsplash.com/photo-1584308666744-24d5c474f2ae?auto=format&fit=crop&w=900&q=80",
+    image: "/images/otc/pain-relief.webp",
     brands: ["Advil", "Tylenol", "Aleve", "Aspercreme"],
     tips: [
       "Do not combine multiple products containing acetaminophen.",
@@ -257,7 +257,7 @@ export const categories = [
     title: "Vitamins & Supplements",
     description:
       "Evidence-minded vitamins, minerals, and wellness supplements. We help you choose what is useful — and skip what is not.",
-    image: "https://images.unsplash.com/photo-1550572017-edd951b55104?auto=format&fit=crop&w=900&q=80",
+    image: "/images/otc/vitamins-supplements.webp",
     brands: ["Nature Made", "Centrum", "Garden of Life", "Nordic Naturals"],
     tips: [
       "More is not always better — megadoses can be harmful.",
@@ -270,7 +270,7 @@ export const categories = [
     title: "Baby Care",
     description:
       "Gentle essentials for little ones: fever reducers, diaper care, feeding accessories, and pharmacist advice parents can trust.",
-    image: "https://images.unsplash.com/photo-1515488042361-ee00e0ddd4f0?auto=format&fit=crop&w=900&q=80",
+    image: "/images/otc/baby-care.webp",
     brands: ["Pampers", "Johnson's", "Pedialyte", "Aveeno Baby"],
     tips: [
       "Always use weight-based dosing for children's medicines.",
@@ -283,7 +283,7 @@ export const categories = [
     title: "First Aid",
     description:
       "Bandages, antiseptics, wound care, and emergency basics so you are prepared at home, work, or on the go.",
-    image: "https://images.unsplash.com/photo-1603398938378-e54eab446dde?auto=format&fit=crop&w=900&q=80",
+    image: "/images/otc/first-aid.webp",
     brands: ["Band-Aid", "Neosporin", "3M Nexcare", "Hydrogen Peroxide"],
     tips: [
       "Clean wounds gently; seek care for deep or dirty cuts.",
@@ -296,7 +296,7 @@ export const categories = [
     title: "Skin Care",
     description:
       "Dermatologist-friendly moisturisers, sunscreens, acne care, and treatments for eczema, rashes, and everyday skin concerns.",
-    image: "https://images.unsplash.com/photo-1556228720-195a672e8a03?auto=format&fit=crop&w=900&q=80",
+    image: "/images/otc/skin-care.webp",
     brands: ["CeraVe", "La Roche-Posay", "Cetaphil", "Neutrogena"],
     tips: [
       "Fragrance-free often means fewer irritations.",
@@ -309,7 +309,7 @@ export const categories = [
     title: "Diabetes Care",
     description:
       "Meters, strips, lancets, glucose tablets, and supportive OTC products for everyday diabetes self-management.",
-    image: "https://images.unsplash.com/photo-1579684385127-1ef15d508118?auto=format&fit=crop&w=900&q=80",
+    image: "/images/articles/diabetes-everyday-tips.webp",
     brands: ["OneTouch", "Contour", "FreeStyle", "Dex4"],
     tips: [
       "Match strips to your exact meter model.",
@@ -322,7 +322,7 @@ export const categories = [
     title: "Women's Health",
     description:
       "Reproductive health, prenatal vitamins, menopause support, and everyday wellness products selected with care.",
-    image: "https://images.unsplash.com/photo-1516585427167-9f4af96216e0?auto=format&fit=crop&w=900&q=80",
+    image: "/images/otc/womens-health.webp",
     brands: ["Always", "Summer's Eve", "Pregnacare", "Clearblue"],
     tips: [
       "Prenatal vitamins ideally start before conception when possible.",
@@ -335,7 +335,7 @@ export const categories = [
     title: "Cold & Flu",
     description:
       "Symptom relief for coughs, congestion, sore throats, and seasonal illness — plus guidance on what actually helps.",
-    image: "https://images.unsplash.com/photo-1584483762360-ed7a1f2610a9?auto=format&fit=crop&w=900&q=80",
+    image: "/images/otc/cold-flu.webp",
     brands: ["Mucinex", "DayQuil", "Robitussin", "Halls"],
     tips: [
       "Multi-symptom products can duplicate ingredients — check labels.",
@@ -355,7 +355,7 @@ export const articles = [
     readTime: "6 min",
     date: "2026-03-12",
     author: "Dr. Priya Nair, PharmD",
-    image: "https://images.unsplash.com/photo-1587854692152-cbe660dbde88?auto=format&fit=crop&w=1000&q=80",
+    image: "/images/articles/seasonal-allergy-guide.webp",
     content: [
       "Medications only work when they are taken correctly — and stored safely. Small household habits prevent big problems.",
       "Keep medicines in a cool, dry place away from bathrooms and kitchen heat. Humidity and temperature swings degrade many products faster than people realise.",
@@ -376,7 +376,7 @@ export const articles = [
     readTime: "5 min",
     date: "2026-02-28",
     author: "Marcus Chen, RPh",
-    image: "https://images.unsplash.com/photo-1576091160399-112ba8d25d1d?auto=format&fit=crop&w=1000&q=80",
+    image: "/images/articles/understanding-blood-pressure.webp",
     content: [
       "Blood pressure measures the force of blood against artery walls. The top number (systolic) is pressure during heartbeats; the bottom (diastolic) is pressure between beats.",
       "A normal reading for most adults is under 120/80 mmHg. Elevated and high ranges warrant lifestyle attention and often medical follow-up.",
@@ -395,7 +395,7 @@ export const articles = [
     readTime: "7 min",
     date: "2026-02-10",
     author: "Dr. Priya Nair, PharmD",
-    image: "https://images.unsplash.com/photo-1579684385127-1ef15d508118?auto=format&fit=crop&w=1000&q=80",
+    image: "/images/articles/diabetes-everyday-tips.webp",
     content: [
       "Consistent routines beat perfect days. Aim for regular meals, medication timing, and glucose checks that fit your real life.",
       "Know your personal targets with your clinician. General ranges are guides — your plan may differ.",
@@ -415,7 +415,7 @@ export const articles = [
     readTime: "5 min",
     date: "2026-01-22",
     author: "Sofia Alvarez, CPhT",
-    image: "https://images.unsplash.com/photo-1584483762360-ed7a1f2610a9?auto=format&fit=crop&w=1000&q=80",
+    image: "/images/otc/cold-flu.webp",
     content: [
       "Allergies are an immune overreaction to pollen, dust, or other triggers. Treatment aims to calm symptoms without unnecessary drowsiness or interactions.",
       "Non-drowsy antihistamines work well for many people. First-generation options (like diphenhydramine) can help at night but impair alertness.",
@@ -433,7 +433,7 @@ export const articles = [
     readTime: "6 min",
     date: "2026-01-08",
     author: "Marcus Chen, RPh",
-    image: "https://images.unsplash.com/photo-1490645935967-10de6ba17061?auto=format&fit=crop&w=1000&q=80",
+    image: "/images/articles/flu-season-preparation.webp",
     content: [
       "Heart-friendly eating is less about perfection and more about patterns: more plants, fibre, and unsaturated fats; less ultra-processed sodium bombs.",
       "Read labels for serving size first. Sodium and added sugar add up quickly across 'small' portions.",
@@ -451,7 +451,7 @@ export const articles = [
     readTime: "4 min",
     date: "2025-12-15",
     author: "Dr. Priya Nair, PharmD",
-    image: "https://images.unsplash.com/photo-1584515933487-779824d29309?auto=format&fit=crop&w=1000&q=80",
+    image: "/images/articles/nutrition-basics-for-heart-health.webp",
     content: [
       "The best time to get a flu vaccine is before flu activity peaks in your area — often early autumn, but later is still worthwhile.",
       "Build a simple sick-day kit: thermometer, oral rehydration, tissues, and any clinician-approved fever reducers.",
@@ -596,32 +596,32 @@ export const testimonials = [
 
 export const gallery = [
   {
-    src: "https://images.unsplash.com/photo-1576602976047-174e57a47881?auto=format&fit=crop&w=900&q=80",
+    src: "/images/gallery/welcoming_retail_floor.webp",
     alt: "Bright pharmacy interior with organised shelves",
     caption: "Welcoming retail floor",
   },
   {
-    src: "https://images.unsplash.com/photo-1587854692152-cbe660dbde88?auto=format&fit=crop&w=900&q=80",
+    src: "/images/articles/seasonal-allergy-guide.webp",
     alt: "Pharmacist reviewing medication bottles",
     caption: "Careful dispensing",
   },
   {
-    src: "https://images.unsplash.com/photo-1631549916768-4119b2e5f926?auto=format&fit=crop&w=900&q=80",
+    src: "/images/services/medication-counselling.webp",
     alt: "Consultation between pharmacist and patient",
     caption: "Private counselling",
   },
   {
-    src: "https://images.unsplash.com/photo-1576091160550-2173dba999ef?auto=format&fit=crop&w=900&q=80",
+    src: "/images/gallery/modern_care_tools.webp",
     alt: "Healthcare professional with digital tablet",
     caption: "Modern care tools",
   },
   {
-    src: "https://images.unsplash.com/photo-1471864190281-a93a3070b6de?auto=format&fit=crop&w=900&q=80",
+    src: "/images/gallery/curated_wellness_aisle.webp",
     alt: "Wellness and vitamin products on display",
     caption: "Curated wellness aisle",
   },
   {
-    src: "https://images.unsplash.com/photo-1519494026892-80bbd2d6fd0d?auto=format&fit=crop&w=900&q=80",
+    src: "/images/services/home-care-support.webp",
     alt: "Calm modern clinic waiting area",
     caption: "Comfortable waiting area",
   },

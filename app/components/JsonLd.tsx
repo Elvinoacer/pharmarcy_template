@@ -11,7 +11,7 @@ export default function JsonLd() {
     telephone: pharmacy.phone,
     email: pharmacy.email,
     image:
-      "https://images.unsplash.com/photo-1576602976047-174e57a47881?auto=format&fit=crop&w=1200&q=80",
+      "/images/gallery/welcoming_retail_floor.webp",
     address: {
       "@type": "PostalAddress",
       streetAddress: pharmacy.address.street,
