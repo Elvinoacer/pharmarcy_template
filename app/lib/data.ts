@@ -73,10 +73,10 @@ export const team = [
     photo: "/images/team/sofia-alvarez.webp",
   },
   {
-    id: "james-okonkwo",
-    name: "James Okonkwo",
+    id: "david-kim",
+    name: "David Kim",
     role: "Patient Care Coordinator",
-    bio: "James helps patients navigate insurance, schedule consultations, and set up convenient pickup or delivery options.",
+    bio: "David helps patients navigate insurance, schedule consultations, and set up convenient pickup or delivery options.",
     qualifications: "Healthcare administration · Bilingual EN/ES",
     photo: "/images/team/david-kim.webp",
   },
