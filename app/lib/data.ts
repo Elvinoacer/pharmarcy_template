@@ -601,7 +601,7 @@ export const gallery = [
     caption: "Welcoming retail floor",
   },
   {
-    src: "/images/articles/seasonal-allergy-guide.webp",
+    src: "/images/gallery/careful_dispensing.webp",
     alt: "Pharmacist reviewing medication bottles",
     caption: "Careful dispensing",
   },
